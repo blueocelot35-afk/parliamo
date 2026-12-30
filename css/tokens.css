@@ -1,2 +1,43 @@
 /* Parliamo design tokens */
 /* Colours, typography and spacing will go here. */
+
+/* =================================
+   PARLIAMO — DESIGN TOKENS
+   ================================= */
+
+:root {
+  /* Colours */
+  --color-background: #FBF6EE;
+  --color-surface: #FFFFFF;
+  --color-text: #2B2420;
+  --color-text-muted: #776D65;
+
+  --color-primary: #A8482F;
+  --color-primary-dark: #873923;
+  --color-secondary: #566B3A;
+  --color-highlight: #E3A73B;
+
+  --color-border: #E8DED2;
+  --color-error: #9B2C2C;
+
+  /* Typography */
+  --font-heading: 'Fraunces', serif;
+  --font-body: 'Source Sans 3', sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Rounded corners */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 16px rgba(43, 36, 32, 0.06);
+}
