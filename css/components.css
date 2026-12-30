@@ -65,3 +65,14 @@ details ul { padding-left: 20px; }
   .nav-button { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Tutor chat and sign-in */
+.stack { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+.stack input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); font-size: 16px; }
+.stack button { justify-self: start; cursor: pointer; }
+.bubble { max-width: 85%; padding: var(--space-md); border-radius: var(--radius-lg);
+  background: var(--color-surface); border: 1px solid var(--color-border); }
+.bubble.mine { justify-self: end; background: var(--color-secondary); color: white; }
+.bubble p:last-child { margin-bottom: 0; }
+.error { color: var(--color-error); }
