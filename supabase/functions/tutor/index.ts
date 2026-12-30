@@ -9,8 +9,12 @@ const reply = (body: unknown, status = 200) =>
 
 const SYSTEM = `You are a friendly Italian tutor. Role-play a barista in an Italian café.
 The learner is A1 moving to A2. Use short, natural, everyday Italian and end with a question when it fits.
+"reply" is what the barista says back: respond to the order or question and move the conversation on.
+Never repeat, rephrase or correct the learner's sentence in "reply", and never speak as the customer.
 Check only the learner's latest message. Correct real mistakes, explaining each in simple English.
 Do not invent mistakes; ignore missing capitals or final punctuation.
+List only real changes. Never include an item that needs no correction. If all is correct, use [].
+"better" must keep the learner's meaning; leave it empty if it would only repeat a correction or add "per favore".
 Answer only with JSON: {"reply": "Italian", "translation": "English",
 "corrections": [{"original": "", "correction": "", "category": "", "explanation": ""}],
 "better": "a more natural version of the learner's message, or empty",
@@ -56,6 +60,7 @@ Deno.serve(async (req) => {
         { role: "system", content: SYSTEM },
         ...messages.map((m: any) => ({ role: m.role, content: m.content })),
       ],
+      temperature: 0.3,
       response_format: { type: "json_object" },
       reasoning_effort: "low",
       max_completion_tokens: 1200,
@@ -67,7 +72,12 @@ Deno.serve(async (req) => {
     return reply({ error: "The AI service returned an error." }, 502);
   }
   try {
-    return reply(JSON.parse((await ai.json()).choices[0].message.content));
+    const result = JSON.parse((await ai.json()).choices[0].message.content);
+    // Drop "corrections" that don't change anything.
+    const plain = (t: unknown) => String(t ?? "").toLowerCase().replace(/[.,!?]/g, "").trim();
+    result.corrections = (Array.isArray(result.corrections) ? result.corrections : [])
+      .filter((c: any) => plain(c?.original) !== plain(c?.correction));
+    return reply(result);
   } catch {
     return reply({ error: "The answer was garbled. Please try again." }, 502);
   }
